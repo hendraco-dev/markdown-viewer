@@ -1,0 +1,700 @@
+/* Variables CSS */
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary-color: #6b7280;
+    --background-color: #ffffff;
+    --surface-color: #f8fafc;
+    --text-color: #1f2937;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+/* Tema oscuro */
+[data-theme="dark"] {
+    --background-color: #0f172a;
+    --surface-color: #1e293b;
+    --text-color: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+}
+
+/* Reset y base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+}
+
+.header h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.controls {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* Botones */
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-primary.active {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+}
+
+/* Main content */
+.main {
+    flex: 1;
+    padding: 2rem;
+}
+
+/* Upload section */
+.upload-section {
+    margin-bottom: 2rem;
+}
+
+.file-input-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.file-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.file-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.file-label:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Drag and drop area */
+.drag-drop-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: var(--transition);
+    cursor: pointer;
+    background-color: var(--surface-color);
+}
+
+.drag-drop-area:hover,
+.drag-drop-area.drag-over {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    background-opacity: 0.05;
+}
+
+.drag-drop-content {
+    pointer-events: none;
+}
+
+.drag-drop-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.drag-drop-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+/* Content section */
+.content-section {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.file-info {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background-color: var(--background-color);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+}
+
+.file-name {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.file-size {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.view-toggle {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Viewer container */
+.viewer-container {
+    position: relative;
+    min-height: 400px;
+}
+
+.markdown-preview,
+.markdown-source {
+    width: 100%;
+    min-height: 400px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--background-color);
+}
+
+.markdown-preview {
+    padding: 2rem;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+
+.markdown-source {
+    padding: 0;
+    overflow: hidden;
+}
+
+.markdown-source pre {
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--background-color);
+    border-radius: var(--border-radius);
+    overflow-x: auto;
+    max-height: 70vh;
+}
+
+/* Vista dividida */
+.split-view .viewer-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.split-view .markdown-preview,
+.split-view .markdown-source {
+    display: block !important;
+}
+
+/* Estilos para el markdown renderizado */
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.markdown-preview h1 {
+    font-size: 2.25rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.markdown-preview h2 {
+    font-size: 1.875rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.25rem;
+}
+
+.markdown-preview h3 {
+    font-size: 1.5rem;
+}
+
+.markdown-preview h4 {
+    font-size: 1.25rem;
+}
+
+.markdown-preview p {
+    margin-bottom: 1rem;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+.markdown-preview li {
+    margin-bottom: 0.25rem;
+}
+
+.markdown-preview blockquote {
+    border-left: 4px solid var(--primary-color);
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+.markdown-preview code {
+    background-color: var(--surface-color);
+    padding: 0.125rem 0.25rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-family: 'Courier New', monospace;
+}
+
+.markdown-preview pre {
+    background-color: var(--surface-color);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.markdown-preview pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.markdown-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    text-align: left;
+}
+
+.markdown-preview th {
+    background-color: var(--surface-color);
+    font-weight: 600;
+}
+
+.markdown-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    margin: 1rem 0;
+}
+
+.markdown-preview a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.markdown-preview a:hover {
+    color: var(--primary-hover);
+}
+
+/* Estilos para diagramas Mermaid */
+.markdown-preview .mermaid {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 1rem;
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+}
+
+.markdown-preview .mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ajustes para tema oscuro en Mermaid */
+[data-theme="dark"] .markdown-preview .mermaid {
+    background-color: var(--background-color);
+}
+
+[data-theme="dark"] .markdown-preview .mermaid svg {
+    filter: invert(0.9) hue-rotate(180deg);
+}
+
+[data-theme="dark"] .markdown-preview .mermaid svg .node rect,
+[data-theme="dark"] .markdown-preview .mermaid svg .node circle,
+[data-theme="dark"] .markdown-preview .mermaid svg .node ellipse,
+[data-theme="dark"] .markdown-preview .mermaid svg .node polygon {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Estilos específicos para diagramas C4 */
+.markdown-preview .mermaid .c4-person,
+.markdown-preview .mermaid .c4-system,
+.markdown-preview .mermaid .c4-container,
+.markdown-preview .mermaid .c4-component {
+    font-family: var(--font-family, 'Segoe UI');
+}
+
+.markdown-preview .mermaid .c4-boundary {
+    stroke: var(--border-color, #e5e7eb);
+    stroke-width: 2px;
+}
+
+.markdown-preview .mermaid .c4-relationship {
+    stroke: var(--primary-color, #4f46e5);
+    stroke-width: 2px;
+}
+
+/* Ajustes para C4 en tema oscuro */
+[data-theme="dark"] .markdown-preview .mermaid .c4-boundary {
+    stroke: var(--border-color, #334155);
+}
+
+[data-theme="dark"] .markdown-preview .mermaid .c4-relationship {
+    stroke: var(--primary-color, #4f46e5);
+}
+
+/* Estilos para diagramas complejos */
+.markdown-preview .mermaid svg {
+    max-width: 100%;
+    height: auto;
+    background-color: transparent;
+}
+
+.markdown-preview .mermaid.large-diagram {
+    max-height: 80vh;
+    overflow: auto;
+}
+
+/* Responsive para diagramas grandes */
+@media (max-width: 768px) {
+    .markdown-preview .mermaid {
+        overflow-x: auto;
+        max-width: 100%;
+    }
+    
+    .markdown-preview .mermaid svg {
+        min-width: 600px;
+    }
+}
+
+/* Footer */
+.footer {
+    padding: 1rem 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .controls {
+        justify-content: center;
+    }
+
+    .main {
+        padding: 1rem;
+    }
+
+    .view-toggle {
+        flex-wrap: wrap;
+    }
+
+    .split-view .viewer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .drag-drop-area {
+        padding: 2rem 1rem;
+    }
+}
+
+/* Estilos para exportación PDF */
+.page-break-before {
+    page-break-before: always;
+    break-before: always;
+}
+
+.page-break-after {
+    page-break-after: always;
+    break-after: always;
+}
+
+/* Evitar que elementos se dividan entre páginas en PDF */
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    break-inside: avoid;
+}
+
+.markdown-preview pre {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    overflow: visible !important;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.markdown-preview table {
+    page-break-inside: auto;
+    break-inside: auto;
+}
+
+.markdown-preview .mermaid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-before: auto;
+    page-break-after: auto;
+}
+
+.markdown-preview img {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    max-width: 100%;
+    height: auto;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+    page-break-inside: auto;
+    break-inside: auto;
+}
+
+.markdown-preview li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.markdown-preview blockquote {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-section {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Loading state */
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+}
+
+.loading::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    border: 2px solid var(--border-color);
+    border-top: 2px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Estilos para impresión / PDF */
+@media print {
+    /* Configuración de página para ocultar URL y fecha */
+    @page {
+        margin: 20mm 15mm;
+        size: A4;
+    }
+    
+    body {
+        background: white !important;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Ocultar encabezado y pie de página del navegador */
+    html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .header, .footer, .controls, .view-toggle, .file-info, .upload-section {
+        display: none !important;
+    }
+    
+    .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .main {
+        padding: 0;
+    }
+    
+    .content-section {
+        box-shadow: none;
+        padding: 0;
+        background: white;
+    }
+    
+    .markdown-preview {
+        max-height: none !important;
+        border: none !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+        page-break-inside: avoid;
+        margin-top: 1.2em;
+        margin-bottom: 0.6em;
+    }
+    
+    h1 { font-size: 24pt; }
+    h2 { font-size: 20pt; }
+    h3 { font-size: 16pt; }
+    
+    p {
+        orphans: 3;
+        widows: 3;
+        margin-bottom: 0.8em;
+    }
+    
+    pre {
+        page-break-inside: avoid;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        font-size: 10pt;
+    }
+    
+    table {
+        page-break-inside: auto;
+        font-size: 11pt;
+    }
+    
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+    
+    .mermaid, img {
+        page-break-inside: avoid;
+        max-width: 100%;
+        height: auto;
+    }
+    
+    a {
+        color: #4f46e5;
+        text-decoration: none;
+    }
+    
+    ul, ol {
+        page-break-inside: auto;
+    }
+    
+    li {
+        page-break-inside: avoid;
+    }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Markdown</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" class="prism-theme">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📝 Visualizador de Markdown</h1>
+            <div class="controls">
+                <button id="exportPdfBtn" class="btn btn-primary" style="display: none;">📄 Descargar PDF</button>
+                <button id="themeToggle" class="btn btn-secondary">🌙 Tema Oscuro</button>
+                <button id="clearBtn" class="btn btn-secondary">🗑️ Limpiar</button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="upload-section">
+                <div class="file-input-container">
+                    <input type="file" id="fileInput" accept=".md,.markdown,.txt" class="file-input">
+                    <label for="fileInput" class="file-label">
+                        📁 Seleccionar archivo .md
+                    </label>
+                </div>
+                <div class="drag-drop-area" id="dragDropArea">
+                    <div class="drag-drop-content">
+                        <div class="drag-drop-icon">📄</div>
+                        <p>Arrastra y suelta tu archivo .md aquí</p>
+                        <p class="drag-drop-subtitle">o haz clic para seleccionar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="contentSection" style="display: none;">
+                <div class="file-info">
+                    <span id="fileName" class="file-name"></span>
+                    <span id="fileSize" class="file-size"></span>
+                </div>
+                
+                <div class="view-toggle">
+                    <button id="previewBtn" class="btn btn-primary active">👁️ Vista Previa</button>
+                    <button id="sourceBtn" class="btn btn-secondary">📝 Código Fuente</button>
+                    <button id="splitBtn" class="btn btn-secondary">⚡ Vista Dividida</button>
+                </div>
+
+                <div class="viewer-container">
+                    <div id="markdownPreview" class="markdown-preview"></div>
+                    <div id="markdownSource" class="markdown-source" style="display: none;">
+                        <pre><code id="sourceCode" class="language-markdown"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Creado con ❤️ para visualizar archivos Markdown</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
